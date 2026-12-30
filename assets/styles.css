@@ -405,6 +405,10 @@ p { margin: 0 0 var(--sp-4); }
 .mini-foot { display: flex; gap: 6px; margin-top: 12px; }
 .mini-foot .badge { font-size: 0.7rem; padding: 2px 8px; }
 
+/* 后两张卡只做层次，不显示徽标，避免被上层卡片压住 */
+.mini:nth-child(1) .mini-foot,
+.mini:nth-child(2) .mini-foot { display: none; }
+
 .hero-actions { display: flex; gap: var(--sp-3); margin-top: var(--sp-6); flex-wrap: wrap; }
 
 .btn {
@@ -578,8 +582,8 @@ a.card:active { transform: translateY(-1px) scale(0.995); }
 }
 
 .badge-accent {
-  background: color-mix(in srgb, var(--hue, var(--accent)) 15%, transparent);
-  color: var(--hue, var(--accent));
+  background: var(--accent-soft);
+  color: var(--accent);
   border-color: transparent;
   font-weight: 500;
 }
