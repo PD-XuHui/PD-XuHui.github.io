@@ -1,0 +1,103 @@
+{
+  "_comment": "给人看的标题与一句话说明。按 skill name 匹配；缺的会退回用 name + description。",
+  "lingwai-compliance-gate": {
+    "title": "内容合规判定闸门",
+    "tagline": "一条内容能不能发，出三档判定：放行 / 打回 / 未验收"
+  },
+  "compliance-gate": {
+    "title": "文案禁用词闸门",
+    "tagline": "批量扫描一批文案的违规词，阻断词命中直接拦下"
+  },
+  "ecom-compliance-reject-fix": {
+    "title": "驳回整改排查",
+    "tagline": "平台驳回后先证伪再动图，拆成条款落点与 P0/P1"
+  },
+  "lingwai-efficacy-evidence": {
+    "title": "功效证据裁定",
+    "tagline": "一份报告能不能对外讲，先裁定，再写"
+  },
+  "ecom-main-image-pipeline": {
+    "title": "主图出图流水线",
+    "tagline": "从素图到 800 成品，三层体检不过就不算完成"
+  },
+  "ecom-detail-page-script": {
+    "title": "详情页分屏脚本",
+    "tagline": "一屏回答一个买家疑问，先出骨架再精修"
+  },
+  "ecom-detail-component-screen": {
+    "title": "详情页单屏组件",
+    "tagline": "保障卡、成分板、检测板：借结构、合规改写、可重跑"
+  },
+  "ecom-scene-background-seedream": {
+    "title": "场景底图批量生成",
+    "tagline": "提示词锁死数量与摆位，出图后六检，场景不撞脸"
+  },
+  "ecom-competitor-sampling": {
+    "title": "竞品素材采样",
+    "tagline": "20 张起逐张拆解，归纳版式骨架，只借结构不借内容"
+  },
+  "lingwai-photo-carousel": {
+    "title": "实拍图成图",
+    "tagline": "统一影调、按版式压字，出 1080×1440 种草图"
+  },
+  "video-transcript-crosscheck": {
+    "title": "视频逐句文案",
+    "tagline": "字幕 OCR 打底，两个 ASR 交叉校验，不确定就标存疑"
+  },
+  "infoflow-script-derive": {
+    "title": "信息流脚本派生",
+    "tagline": "母版骨架 + 任务表，一次产出 5–15 条口播脚本"
+  },
+  "shotlist-from-script": {
+    "title": "拍摄镜头表",
+    "tagline": "按场景组重排、按句分配时长，同机位只拍一次"
+  },
+  "certificate-broll-extract": {
+    "title": "证书 B-roll 提取",
+    "tagline": "三色标注哪些能露、哪些要遮，卡住第三方名与功效词"
+  },
+  "ecom-copy-library": {
+    "title": "图上文案库",
+    "tagline": "字放得下才算文案，每条都要标依据与状态"
+  },
+  "ecom-listing-copy-table": {
+    "title": "链接文案表",
+    "tagline": "先出六字段事实表，再写卖点与机制，过八条校验"
+  },
+  "lingwai-detail-page-brief": {
+    "title": "详情页设计需求",
+    "tagline": "把多屏文案写成能直接发给设计师的需求文档"
+  },
+  "lingwai-live-room-kit": {
+    "title": "直播间三件物料",
+    "tagline": "全屏图 / 手持板 / 成分板，一份文案不许三张通用"
+  },
+  "ecom-live-assist-package": {
+    "title": "直播助播执行包",
+    "tagline": "开播前核对、节奏表、口播卡、逼单三连、下播复盘"
+  },
+  "lingwai-kol-traffic": {
+    "title": "达人投流全链路",
+    "tagline": "定 A/B 线、筛人、建单、拿授权、素材入库"
+  },
+  "lingwai-demand-intake": {
+    "title": "需求受理闭环",
+    "tagline": "七项最小信息，缺项先退回，什么算「未交付」"
+  },
+  "lingwai-final-version-judge": {
+    "title": "定稿版本判定",
+    "tagline": "多套版本里哪套能发：四级判据，不按时间新旧"
+  },
+  "content-project-audit": {
+    "title": "内容项目盘点",
+    "tagline": "一页看完项目现在到哪、还差多少、先做什么"
+  },
+  "delivery-reconcile": {
+    "title": "成片对账",
+    "tagline": "用实测时长和首屏文字判有没有片，不信文件名"
+  },
+  "ecom-delivery-hygiene": {
+    "title": "交付区清算",
+    "tagline": "逐张判可投 / 待替换 / 归档，移走不改名可回滚"
+  }
+}

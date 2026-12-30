@@ -1,10 +1,11 @@
-/* 交互：主题、导航收窄、错峰进场、skills 即时搜索与筛选 */
+/* 交互：主题、显示密度、搜索筛选、阅读进度、目录高亮、回到顶部 */
 
 (() => {
   'use strict';
 
-  /* ---------- 主题 ---------- */
   const root = document.documentElement;
+
+  /* ---------- 主题 ---------- */
   const stored = localStorage.getItem('theme');
   if (stored === 'light' || stored === 'dark') root.dataset.theme = stored;
 
@@ -31,12 +32,64 @@
     });
   }
 
-  /* ---------- 导航滚动状态 ---------- */
+  /* ---------- 显示密度（简洁 / 详细） ---------- */
+  const viewBtns = [...document.querySelectorAll('[data-view]')];
+  if (viewBtns.length) {
+    const apply = (mode) => {
+      if (mode === 'detailed') root.dataset.view = 'detailed';
+      else delete root.dataset.view;
+      viewBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === mode)));
+      localStorage.setItem('view', mode);
+    };
+    apply(localStorage.getItem('view') === 'detailed' ? 'detailed' : 'compact');
+    viewBtns.forEach((b) => b.addEventListener('click', () => apply(b.dataset.view)));
+  }
+
+  /* ---------- 导航滚动状态 + 回到顶部 ---------- */
   const nav = document.querySelector('.nav');
-  if (nav) {
-    const onScroll = () => nav.classList.toggle('is-scrolled', window.scrollY > 8);
-    onScroll();
-    addEventListener('scroll', onScroll, { passive: true });
+  const toTop = document.querySelector('[data-to-top]');
+  const progress = document.querySelector('[data-progress]');
+
+  const onScroll = () => {
+    const y = window.scrollY;
+    if (nav) nav.classList.toggle('is-scrolled', y > 8);
+    if (toTop) toTop.classList.toggle('is-visible', y > 700);
+    if (progress) {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = `scaleX(${h > 0 ? Math.min(y / h, 1) : 0})`;
+    }
+  };
+
+  onScroll();
+  addEventListener('scroll', onScroll, { passive: true });
+
+  if (toTop) {
+    toTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
+  }
+
+  /* ---------- 目录高亮 ---------- */
+  const tocLinks = [...document.querySelectorAll('[data-toc]')];
+  if (tocLinks.length) {
+    const headings = tocLinks
+      .map((a) => document.getElementById(a.dataset.toc))
+      .filter(Boolean);
+
+    const setActive = (id) => {
+      tocLinks.forEach((a) => a.classList.toggle('is-active', a.dataset.toc === id));
+    };
+
+    if (headings.length && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+          if (visible.length) setActive(visible[0].target.id);
+        },
+        { rootMargin: '-96px 0px -60% 0px', threshold: [0, 1] }
+      );
+      headings.forEach((h) => io.observe(h));
+    }
   }
 
   /* ---------- 错峰进场 ---------- */
@@ -62,57 +115,38 @@
     }
   }
 
-  /* ---------- skills 搜索 + 分类筛选 ---------- */
+  /* ---------- 搜索 + 分类筛选 ---------- */
   const list = document.querySelector('[data-skill-list]');
-  const dataEl = document.getElementById('skills-data');
-  if (list && dataEl) {
-    let items = [];
-    try {
-      items = JSON.parse(dataEl.textContent);
-    } catch (err) {
-      return;
-    }
-
+  if (list) {
     const input = document.querySelector('[data-skill-search]');
     const chips = [...document.querySelectorAll('[data-cat]')];
     const countEl = document.querySelector('[data-count]');
     const emptyEl = document.querySelector('[data-empty]');
+    const cards = [...list.querySelectorAll('[data-id]')];
+    const groups = [...list.querySelectorAll('[data-group]')];
     const active = { cat: 'all', q: '' };
-
-    const haystack = (s) =>
-      [s.name, s.description, s.problem, ...(s.scenario || []), ...(s.outputs || []), s.categoryName]
-        .join(' ')
-        .toLowerCase();
-
-    items.forEach((s) => {
-      s._hay = haystack(s);
-    });
-
-    const norm = (v) => (v || '').trim().toLowerCase();
+    const total = cards.length;
 
     const render = () => {
-      const q = norm(active.q);
-      const terms = q ? q.split(/\s+/).filter(Boolean) : [];
+      const terms = active.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
       let shown = 0;
 
-      items.forEach((s) => {
-        const catOk = active.cat === 'all' || s.categoryId === active.cat;
-        const qOk = terms.every((t) => s._hay.includes(t));
-        const card = list.querySelector(`[data-id="${s.name}"]`);
-        if (!card) return;
+      cards.forEach((card) => {
+        const group = card.closest('[data-group]');
+        const catOk = active.cat === 'all' || (group && group.dataset.group === active.cat);
+        const hay = card.dataset.key || '';
+        const qOk = terms.every((t) => hay.includes(t));
         const visible = catOk && qOk;
         card.hidden = !visible;
         if (visible) shown++;
       });
 
-      if (countEl) countEl.textContent = `${shown} / ${items.length}`;
-      if (emptyEl) emptyEl.hidden = shown !== 0;
-
-      // 搜索时把没有命中的分类卡片也收起来（列表页）
-      document.querySelectorAll('[data-group]').forEach((g) => {
-        const hasVisible = [...g.querySelectorAll('[data-id]')].some((c) => !c.hidden);
-        g.hidden = !hasVisible;
+      groups.forEach((g) => {
+        g.hidden = ![...g.querySelectorAll('[data-id]')].some((c) => !c.hidden);
       });
+
+      if (countEl) countEl.textContent = `${shown} / ${total}`;
+      if (emptyEl) emptyEl.hidden = shown !== 0;
     };
 
     chips.forEach((chip) => {
@@ -123,11 +157,18 @@
       });
     });
 
+    // 从首页分类卡跳进来时带上 ?cat=04
+    const catParam = new URLSearchParams(location.search).get('cat');
+    if (catParam) {
+      const match = chips.find((c) => c.dataset.cat === catParam.slice(0, 2));
+      if (match) match.click();
+    }
+
     if (input) {
-      let t;
+      let timer;
       input.addEventListener('input', () => {
-        clearTimeout(t);
-        t = setTimeout(() => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
           active.q = input.value;
           render();
         }, 60);

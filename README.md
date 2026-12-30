@@ -11,6 +11,7 @@
 ```
 site.config.mjs      站点信息、项目清单、首页精选（改内容改这里）
 content/workflows/   工作流笔记（Markdown，frontmatter 里写 title/summary/date/tags/skills）
+content/skill-meta.json  给人看的标题与一句话说明（覆盖 SKILL.md 里的生硬名字）
 scripts/build.mjs    生成器：读 skills 数据 + 文章 → 输出 dist/
 scripts/markdown.mjs 极简 Markdown 渲染（本库自用，覆盖实际语法）
 scripts/serve.mjs    本地预览
