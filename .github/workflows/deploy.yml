@@ -1,0 +1,59 @@
+name: 构建并部署站点
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # 每天 UTC 20:00（北京时间 04:00）重建一次，保证 skills 数据是最新的
+    - cron: '0 20 * * *'
+  repository_dispatch:
+    types: [skills-updated]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出站点仓库
+        uses: actions/checkout@v4
+
+      - name: 检出 skills 仓库（内容源）
+        uses: actions/checkout@v4
+        with:
+          repository: PD-XuHui/my-skills
+          path: my-skills
+
+      - name: 准备 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: 生成静态站
+        env:
+          SKILLS_DIR: ./my-skills
+        run: node scripts/build.mjs
+
+      - name: 上传构建产物
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 部署到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

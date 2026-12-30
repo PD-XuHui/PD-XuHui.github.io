@@ -1,0 +1,11 @@
+{
+  "name": "pd-xuhui-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "个人站：把工作变成 Agent 能执行的流程（零依赖静态生成）",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/serve.mjs"
+  }
+}
